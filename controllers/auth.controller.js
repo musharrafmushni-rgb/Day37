@@ -13,9 +13,9 @@ const registerUser = async (req, res) => {
     if (password.length < 6) {
       return res.status(400).json({ success: false, message: "Password must be at least 6 characters" });
     }
-    if (!["Admin", "Student"].includes(role)) {
-      return res.status(400).json({ success: false, message: "Role must be either Admin or Student" });
-    }
+   if (!["Admin", "Trainer", "Student"].includes(role)) {
+  return res.status(400).json({ success: false, message: "Role must be Admin, Trainer or Student" });
+}
 
     const existingUser = await User.findOne({ email });
     if (existingUser) {
